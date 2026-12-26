@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RESERVATION | G-Forest</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="logo" href="index.html">G-Forest</a><nav><a href="index.html">HOME</a><a href="profile.html">PROFILE</a><a href="reservation.html" aria-current=page>RESERVATION</a><a href="contact.html">CONTACT</a></nav><a class="btn book" href="reservation.html">예약하기</a></header>
+<main class="wrap"><h1>숙소 현황 조회</h1>
+<div class="search"><label>입실일<input type="date" id="in"></label><label>퇴실일<input type="date" id="out"></label><button class="btn" id="go">조회</button></div>
+<p id="msg" role="status">날짜를 선택해 주세요.</p><ul id="list"></ul>
+<p class="note">이 화면은 안내용 현황입니다. 예약 확정은 전화로 문의해 주세요.</p></main>
+<footer>© G-Forest</footer>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const d=new Date();
+$('in').min=$('out').min=new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+$('go').onclick=()=>{
+  const a=$('in').value,b=$('out').value;
+  $('list').replaceChildren();
+  if(!a||!b||b<=a||a<$('in').min){$('msg').textContent='오늘 이후의 입실일과, 그보다 늦은 퇴실일을 선택해 주세요.';return;}
+  $('msg').textContent=a+' ~ '+b+' 현황';
+  SITE.rooms.forEach(r=>{
+    const full=SITE.bookings.some(k=>k.room===r.name&&a<k.to&&b>k.from);
+    const li=document.createElement('li');
+    li.innerHTML='<span></span><strong class="'+(full?'full':'free')+'">'+(full?'예약 마감':'예약 가능')+'</strong>';
+    li.firstChild.textContent=r.name+' ('+r.people+'인)';
+    $('list').append(li);
+  });
+};</script>
+</body>
+</html>

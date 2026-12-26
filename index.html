@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOME | G-Forest</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="logo" href="index.html">G-Forest</a><nav><a href="index.html" aria-current=page>HOME</a><a href="profile.html">PROFILE</a><a href="reservation.html">RESERVATION</a><a href="contact.html">CONTACT</a></nav><a class="btn book" href="reservation.html">예약하기</a></header>
+<main><section class="hero" id="hero"><div><h1>G-Forest</h1><p id="slogan" aria-live="polite">숲이 내어주는 가장 편안한 쉼</p><a class="btn" href="reservation.html">예약 현황 보기</a><p class="dots" id="dots"></p></div></section>
+<section class="wrap short"><h2>객실 안내</h2><div class="grid" id="cards"></div><h2>G-Forest 소식</h2><ul id="news"></ul></section></main>
+<footer>© G-Forest</footer>
+<script src="data.js"></script>
+<script src="rooms.js"></script>
+<script>
+const slides=[['images/hero.png','숲이 내어주는 가장 편안한 쉼'],['images/spring.jpg','봄, 새잎이 돋는 산책길'],['images/summer.jpg','여름, 짙은 그늘 아래의 낮잠'],['images/autumn.jpg','가을, 단풍으로 물든 창가'],['images/winter.jpg','겨울, 눈 내린 숲의 고요']];
+const ok=[slides[0]];
+let i=0,timer;
+function show(n){
+  i=n;
+  document.getElementById('hero').style.backgroundImage='url('+ok[i][0]+')';
+  document.getElementById('slogan').textContent=ok[i][1];
+  [...document.getElementById('dots').children].forEach((d,k)=>d.setAttribute('aria-pressed',k===i));
+}
+function dots(){
+  const box=document.getElementById('dots');
+  box.replaceChildren();
+  if(ok.length<2)return;
+  ok.forEach((_,k)=>{const b=document.createElement('button');b.setAttribute('aria-label',(k+1)+'번 사진');b.onclick=()=>{clearInterval(timer);show(k)};box.append(b)});
+  show(i);
+}
+slides.slice(1).forEach(s=>{const im=new Image();im.onload=()=>{ok.push(s);dots()};im.src=s[0]});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>show((i+1)%ok.length),5000);
+SITE.rooms.forEach(r=>roomCard('cards',r));
+SITE.news.slice(0,3).forEach(n=>{const li=document.createElement('li');li.innerHTML='<span></span><time></time>';li.firstChild.textContent=n.title;li.lastChild.textContent=n.date;document.getElementById('news').append(li)});
+</script>
+</body>
+</html>

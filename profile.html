@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROFILE | G-Forest</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="logo" href="index.html">G-Forest</a><nav><a href="index.html">HOME</a><a href="profile.html" aria-current=page>PROFILE</a><a href="reservation.html">RESERVATION</a><a href="contact.html">CONTACT</a></nav><a class="btn book" href="reservation.html">예약하기</a></header>
+<main class="wrap"><h1>G-Forest Profile</h1><p>도심을 벗어나 숲의 빛과 바람 속에서 쉬어 가는 곳입니다.</p>
+<h2>사계절</h2><div class="grid" id="seasons"></div>
+<h2>객실</h2><div class="grid" id="rooms"></div></main>
+<footer>© G-Forest</footer>
+<script src="data.js"></script>
+<script src="rooms.js"></script>
+<script>
+function card(box,name,src){
+  const f=document.createElement('figure');
+  f.innerHTML='<div class="photo">'+src+' 사진을 넣어 주세요</div><figcaption></figcaption>';
+  f.querySelector('figcaption').textContent=name;
+  const img=new Image();
+  img.alt=name;
+  img.onload=()=>f.querySelector('.photo').replaceChildren(img);
+  img.src=src;
+  document.getElementById(box).append(f);
+}
+[['봄','spring'],['여름','summer'],['가을','autumn'],['겨울','winter']].forEach(s=>card('seasons',s[0],'images/'+s[1]+'.jpg'));
+SITE.rooms.forEach(r=>roomCard('rooms',r));</script>
+</body>
+</html>

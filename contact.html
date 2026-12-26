@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CONTACT | G-Forest</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="logo" href="index.html">G-Forest</a><nav><a href="index.html">HOME</a><a href="profile.html">PROFILE</a><a href="reservation.html">RESERVATION</a><a href="contact.html" aria-current=page>CONTACT</a></nav><a class="btn book" href="reservation.html">예약하기</a></header>
+<main class="wrap"><h1>오시는 길 · 연락처</h1>
+<dl><dt>주소</dt><dd id="address"></dd><dt>전화</dt><dd id="phone"></dd><dt>이메일</dt><dd id="email"></dd></dl>
+<a class="btn" id="map" target="_blank" rel="noopener">지도에서 보기</a></main>
+<footer>© G-Forest</footer>
+<script src="data.js"></script>
+<script>
+['address','phone','email'].forEach(k=>document.getElementById(k).textContent=SITE[k]);
+document.getElementById('map').href='https://map.naver.com/p/search/'+encodeURIComponent(SITE.address);</script>
+</body>
+</html>
